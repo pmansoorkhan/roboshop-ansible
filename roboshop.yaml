@@ -42,3 +42,15 @@
       value: "{{ item.instances[0].private_ip_address }}"
       wait: true
     loop: "{{ ec2_output.results }}" 
+
+  - name: create frontend r53 record
+    amazon.aws.route53:
+      state: present
+      zone: "{{ Domain_Name }}"
+      record: "roboshop-{{ env }}.{{ Domain_Name}}" # roboshop-dev.shannu.online
+      type: A
+      ttl: 1
+      value: "{{ item.instances[0].public_ip_address }}"
+      wait: true
+    loop: "{{ ec2_output.results }}"
+    when: item.item == "frontend"
