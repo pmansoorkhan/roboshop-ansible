@@ -1,0 +1,27 @@
+- name: configure the mongodb component
+  hosts: mongodb
+  become: yes
+
+  tasks:
+  - name: copy the mongodb.repo file
+    ansible.builtin.copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
+
+  - name: install mongodb server
+    ansible.builtin.dnf:
+      name: mongodb-org
+      state: present
+     
+  - name: Allowing remote connections to mongodb server
+    ansible.builtin.replace:
+      path: /etc/mongod.conf
+      regexp: '127.0.0.1'
+      replace: '0.0.0.0'
+
+  - name: Start and Enable the mongodb service
+    ansible.builtin.service:
+      name: mongod
+      enabled: yes
+      state: started    
+
