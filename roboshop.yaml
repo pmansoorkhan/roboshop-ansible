@@ -4,7 +4,7 @@
   vars:
     AMI_ID: "ami-0055977a6e828a4f4"
     SG_ID: "sg-046c1f5818bea5c05"
-    Domain_name: "shannu.online"
+    Domain_Name: "shannu.online"
     env: "dev"
     instances:
       - mongodb
@@ -29,3 +29,16 @@
   - name: print the ec2 instance information 
     ansible.builtin.debug:
       msg: "{{ ec2_output }}"  
+
+
+
+  - name: create r53 records
+    amazon.aws.route53:
+      state: present
+      zone: "{{ Domain_Name }}"
+      record: "{{ item.item }}-{{ env }}.{{ Domain_Name }}" # mongodb-dev.shannu.online
+      type: A
+      ttl: 1
+      value: "{{ item.instances[0].private_ip_address }}"
+      wait: true
+    loop: "{{ ec2_output.results }}" 
