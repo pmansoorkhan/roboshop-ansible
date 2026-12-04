@@ -1,5 +1,5 @@
 - name: create ec2 instance and r53 records
-  hosts: local
+  hosts: all
   connection: local
   vars:
     AMI_ID: "ami-0055977a6e828a4f4"
