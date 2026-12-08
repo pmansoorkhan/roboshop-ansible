@@ -75,6 +75,6 @@
   - name: Enable and start the catalogue service
     ansible.builtin.service:
       name: catalogue
-      masked: false
+      #masked: false
       state: started
       enabled: yes    
