@@ -5,6 +5,7 @@
     AMI_ID: "ami-0055977a6e828a4f4"
     SG_ID: "sg-046c1f5818bea5c05"
     Domain_Name: "shannu.online"
+    action: "create"
     env: "dev"
     instances:
       - mongodb
@@ -24,10 +25,12 @@
         Name: "{{ item }}-{{ env }}"
     loop: "{{ instances }}"
     register: ec2_output
+    when: action == "create"
 
   - name: print the ec2 instance information 
     ansible.builtin.debug:
-      msg: "{{ ec2_output }}"  
+      msg: "{{ ec2_output }}" 
+    when: action == "create"   
 
 
 
@@ -41,6 +44,7 @@
       value: "{{ item.instances[0].private_ip_address }}"
       wait: true
     loop: "{{ ec2_output.results }}" 
+    when: action == "create"
 
   - name: create frontend r53 record
     amazon.aws.route53:
@@ -52,7 +56,29 @@
       value: "{{ item.instances[0].public_ip_address }}"
       wait: true
     loop: "{{ ec2_output.results }}"
-    when: item.item == "frontend"
+    when:  # having multiple conditions means we have to use list of conditions
+    - item.item == "frontend"
+    - action == "create"
+
+  - name: delete the r53 records
+    amazon.aws.route53:
+      state: absent
+      zone: "{{ Domain_Name }}"
+      record: "{{ item.item }}.{{ env }}.{{Domain_Name }}"
+      type: A
+      ttl: 1
+    loop: "{{ ec2_output.results }}"
+    when: action == "destroy"
+
+
+  - name: delete the ec2 instances
+    amazon.aws.ec2_instance:
+      state: absent
+      name: "{{ item }}-{{ env }}"
+      instance_type: "t3.micro"
+      image_id: "{{ AMI_ID }}"
+    loop: "{{ instances}}"
+    when: action == "destroy"
 
 
 
