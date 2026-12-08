@@ -64,7 +64,7 @@
 
   - name: print the catalogue products
     ansible.builtin.debug:
-     msg: "{{ catalogue_db }"
+     msg: "{{ catalogue_db }}"
 
   - name: load the products
     ansible.builtin.shell: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
