@@ -19,11 +19,21 @@
       system: true
       shell: /sbin/nologin
       comment: "roboshop system user"
-      
+
+  - name: delete app directory    #Everytime we run it will delete the app directory and create again as new one
+    ansible.builtin.file:
+      path: /app
+      state: absent
+
   - name: create app directory
     ansible.builtin.file:
      path: /app
      state: directory
+
+  - name: delete the catalogue zip file #Everytime we run it will delete the zip file and download again
+    ansible.builtin.file:
+      path: /tmp/catalogue.zip
+      state: absent   
 
   - name: Download the catalogue component
     ansible.builtin.get_url:
@@ -39,11 +49,6 @@
   - name: Install  depencies
     community.general.npm:
       path: /app
-
-
-    # ansible.builtin.package:
-    #   name: npm
-    #   state: present
 
   - name: copy catalogue service 
     ansible.builtin.copy:
@@ -79,6 +84,5 @@
   - name: Enable and start the catalogue service
     ansible.builtin.service:
       name: catalogue
-      #masked: false
       state: started
       enabled: yes    
