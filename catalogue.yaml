@@ -57,19 +57,18 @@
       name: mongodb-mongosh
       state: present      
 
-
   - name: check the products is loaded or not 
     ansible.builtin.command: mongosh --host "{{ MONGODB_HOST }}" --quiet  --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
     register: catalogue_db
   
 
-  - name: prin the catalogue products
+  - name: print the catalogue products
     ansible.builtin.debug:
      msg: "{{ catalogue_db }"
 
   - name: load the products
     ansible.builtin.shell: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
-    when: catalogue_db.stdout < 0
+    when: catalogue_db.stdout | int == 0
 
 
   
