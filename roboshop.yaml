@@ -64,10 +64,10 @@
     amazon.aws.route53:
       state: absent
       zone: "{{ Domain_Name }}"
-      record: "{{ item.item }}.{{ env }}.{{Domain_Name }}"
+      record: "{{ item }}.{{ env }}.{{Domain_Name }}"
       type: A
       ttl: 1
-    loop: "{{ ec2_output.results }}"
+    loop: "{{ instances }}"
     when: action == "destroy"
 
 
