@@ -12,6 +12,7 @@
       - catalogue
 
   tasks:
+  ## EC@2 creation ##
   - name: create ec2 instances
     amazon.aws.ec2_instance:
       instance_type: "t3.micro"
@@ -60,6 +61,8 @@
     - item.item == "frontend"
     - action == "create"
 
+## EC@2 deletion ##
+
   - name: delete the r53 records
     amazon.aws.route53:
       state: absent
@@ -67,6 +70,7 @@
       record: "{{ item }}-{{ env }}.{{Domain_Name }}" 
       type: A
       ttl: 1
+      wait: false 
     loop: "{{ instances }}"
     when: action == "destroy"
 
@@ -77,6 +81,7 @@
       name: "{{ item }}-{{ env }}"
       instance_type: "t3.micro"
       image_id: "{{ AMI_ID }}"
+      wait: false
     loop: "{{ instances}}"
     when: action == "destroy"
 
