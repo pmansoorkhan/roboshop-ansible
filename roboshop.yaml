@@ -86,8 +86,12 @@
     when: action == "destroy"
 
 
-
-
 ##ansible-playbook -i localhost, roboshop.yaml
 ##pip3.9 install botocore boto3
 ##ansible-playbook -i inventory.ini mongodb.yaml
+
+# creating entire roboshop environment with single command ##
+# ansible-playbook -i localhost, -e 'instances=["mongodb","catalogue","frontend","mysql","redis","rabbitmq","cart","user","payment","shipping"]'  roboshop.yaml
+
+## deleting the entire roboshop environment with single command ##
+#ansible-playbook -i localhost, -e action=destroy  -e 'instances=["mongodb","catalogue","frontend","mysql","redis","rabbitmq","cart","user","payment","shipping"]'  roboshop.yaml
