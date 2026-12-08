@@ -8,7 +8,7 @@
     env: "dev"
     instances:
       - mongodb
-      - catalogue
+      # - catalogue
 
   tasks:
   - name: create ec2 instances
@@ -53,3 +53,10 @@
       wait: true
     loop: "{{ ec2_output.results }}"
     when: item.item == "frontend"
+
+
+
+
+##ansible-playbook -i localhost, roboshop.yaml
+##pip3.9 install botocore boto3
+##ansible-playbook -i inventory.ini mongodb.yaml
