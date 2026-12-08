@@ -46,7 +46,6 @@
       src: catalogue.service
       dest: /etc/systemd/system/catalogue.service
 
-
   - name: copy mongo repo file
     ansible.builtin.copy:
       src: mongo.repo
@@ -61,7 +60,6 @@
     ansible.builtin.command: mongosh --host "{{ MONGODB_HOST }}" --quiet  --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
     register: catalogue_db
   
-
   - name: print the catalogue products
     ansible.builtin.debug:
      msg: "{{ catalogue_db }}"
