@@ -74,10 +74,11 @@
   - name: start deamon service
     ansible.builtin.systemd_service:
       state: restarted
-      name: catalogue
-
+      name:  systemd
+      
   - name: Enable and start the catalogue service
     ansible.builtin.service:
       name: catalogue
+      masked: false
       state: restarted
       enabled: yes    
