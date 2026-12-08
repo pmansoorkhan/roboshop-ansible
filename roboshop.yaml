@@ -64,7 +64,7 @@
     amazon.aws.route53:
       state: absent
       zone: "{{ Domain_Name }}"
-      record: "{{ item }}.{{ env }}.{{Domain_Name }}"
+      record: "{{ item.item }}.{{ env }}.{{Domain_Name }}" 
       type: A
       ttl: 1
     loop: "{{ instances }}"
