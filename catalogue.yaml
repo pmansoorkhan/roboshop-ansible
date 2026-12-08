@@ -38,7 +38,7 @@
 
   - name: Install the nodejs depencies
     ansible.builtin.package:
-      name: npm install
+      name: npm
       state: present
 
   #- name: setup the catalogue systemd service  
