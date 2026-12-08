@@ -42,7 +42,7 @@
       state: present
 
   - name: copy catalogue service 
-    ansible.builtin.template:
+    ansible.builtin.copy:
       src: catalogue.service
       dest: /etc/systemd/system/catalogue.service
 
@@ -74,11 +74,6 @@
     ansible.builtin.systemd_service:
       daemon_reload: yes
 
-  # - name: start deamon service
-  #   ansible.builtin.systemd_service:
-  #     state: restarted
-  #     name:  systemd
-      
   - name: Enable and start the catalogue service
     ansible.builtin.service:
       name: catalogue
