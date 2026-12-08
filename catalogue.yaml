@@ -60,7 +60,7 @@
 
   - name: check the products is loaded or not 
     ansible.builtin.command: mongosh --host "{{ MONGODB_HOST }}" --quiet  --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
-    register: catalogue_db
+    register: "catalogue_db"
   
 
   - name: prin the catalogue products
