@@ -41,4 +41,12 @@
       name: npm
       state: present
 
-  #- name: setup the catalogue systemd service  
+  - name: copy catalogue service 
+    ansible.builtin.copy:
+      src: catalogue.service
+      dest: /etc/systemd/system/catalogue.service
+
+  - name: start deamon service
+    ansible.builtin.systemd_service:
+      state: started
+      name: catalogue
