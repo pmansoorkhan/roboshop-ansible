@@ -46,7 +46,33 @@
       src: catalogue.service
       dest: /etc/systemd/system/catalogue.service
 
-  - name: start deamon service
-    ansible.builtin.systemd_service:
-      state: restarted
-      name: catalogue
+
+  - name: copy mongo repo file
+    ansible.builtin.copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
+
+  - name: Install mongodb client 
+    ansible.builtin.dnf:
+      name: mongodb-mongosh
+      state: present      
+
+
+  - name: check the products is loaded or not 
+    ansible.builtin.command: mongosh --host '{{ MONGODB_HOST }}'  --quiet  --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
+    regiser: catalogue_db
+
+  - name: prin the catalogue products
+    ansible.builtin.debug:
+     msg: "{{ catalogue_db }}"
+
+  # - name: start deamon service
+  #   ansible.builtin.systemd_service:
+  #     state: restarted
+  #     name: catalogue
+
+  # - name: Enable and start the catalogue service
+  #   ansible.builtin.service:
+  #     name: catalogue
+  #     state: restarted
+  #     enabled: yes    
