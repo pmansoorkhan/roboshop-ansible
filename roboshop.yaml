@@ -24,7 +24,7 @@
         Component: "{{ item }}"
         Environment: "{{ env }}"
         Name: "{{ item }}-{{ env }}"
-    loop: "{{ instances.split(',') }}"  #"{{ instances }}"
+    loop:  "{{ instances }}"  #"{{ instances.split(',') }}" 
     register: ec2_output
     when: action == "create"
 
