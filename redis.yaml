@@ -1,7 +1,6 @@
 - name: configure the redis component 
   hosts: redis
   become: yes
-
   tasks:
   - name: Enable redis moduele 7
     ansible.builtin.command: dnf module enable redis:7 -y
