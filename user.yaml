@@ -1,1 +1,55 @@
 - name: configure the user component
+  hosts: user
+  become: yes
+
+  tasks:
+  - name: Enable the Nodesjs module
+    ansible.builtin.command: dnf  module enable nodejs:20 -y
+
+  - name: Install the Nodejs 
+    ansible.builtin.dnf:
+      name: nodejs
+      state: present
+
+  - name: Create system user
+    ansible.builtin.user:
+      name: roboshop
+      state: present
+      home: /app
+      shell: /sbin/nologin
+      system: true
+      comment: roboshop sysytem user
+
+  - name: Create App directory
+    ansible.builtin.file:
+      name: /app
+      state: directory
+
+  - name: Download the user component
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/user-v3.zip
+      dest: /tmp/user.zip
+
+  - name: Unzip the user component
+    ansible.builtin.unarchive:
+      src: /tmp/user.zip
+      dest: /app
+      remote_src: yes
+
+  - name: Copy the user service
+    ansible.builtin.copy:
+      src: user.service
+      dest: /etc/systemd/system/user.service
+
+  - name: Reload the systemd services
+    ansible.builtin.sysytemd_service:
+      state: restarted
+      daemon_reload: true
+
+  - name: Start and Enable user service
+    ansible.builtin.service:
+      name: user
+      state: restarted
+      enabled: yes
+
+
