@@ -1,5 +1,5 @@
 - name: configure the redis component 
-  hosts: local
+  hosts: redis
   become: yes
 
   tasks:
