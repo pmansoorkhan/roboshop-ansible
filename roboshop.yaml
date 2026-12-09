@@ -24,7 +24,7 @@
         Component: "{{ item }}"
         Environment: "{{ env }}"
         Name: "{{ item }}-{{ env }}"
-    loop: "{{ instances }}"
+    loop: "{{ instances.split(',') }}"  #"{{ instances }}"
     register: ec2_output
     when: action == "create"
 
@@ -44,6 +44,7 @@
       ttl: 1
       value: "{{ item.instances[0].private_ip_address }}"
       wait: true
+      overwrite: true
     loop: "{{ ec2_output.results }}" 
     when: action == "create"
 
@@ -56,6 +57,7 @@
       ttl: 1
       value: "{{ item.instances[0].public_ip_address }}"
       wait: true
+      overwrite: true
     loop: "{{ ec2_output.results }}"
     when:  # having multiple conditions means we have to use list of conditions
     - item.item == "frontend"
