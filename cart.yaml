@@ -19,12 +19,22 @@
       shell: /sbin/nologin
       system: true
       comment: roboshop system user
+  
+  - name: Delete old  App directory 
+    ansible.builtin.file:
+      name: /app
+      state: absent
 
-  - name: Create  App directory
+  - name: Create New  App directory
     ansible.builtin.file:
       name: /app
       state: directory
 
+  - name: Delete the cart component
+    ansible.builtin.file:
+      path: /tmp/user.zip
+      state: absent   
+ 
   - name: Download the cart  component
     ansible.builtin.get_url:
       url: https://roboshop-artifacts.s3.amazonaws.com/cart-v3.zip
@@ -36,7 +46,7 @@
       dest: /app
       remote_src: yes 
 
-  - name: Install  depencies
+  - name: Install depencies
     community.general.npm:
       path: /app
     
