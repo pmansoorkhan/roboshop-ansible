@@ -20,10 +20,20 @@
       system: true
       comment: roboshop sysytem user
 
+  - name: Delete App directory
+    ansible.builtin.file:
+      name: /app
+      state: absent
+
   - name: Create App directory
     ansible.builtin.file:
       name: /app
       state: directory
+
+  - name: Delete the user component
+    ansible.builtin.file:
+      path: /tmp/user.zip
+      state: absent     
 
   - name: Download the user component
     ansible.builtin.get_url:
@@ -35,6 +45,10 @@
       src: /tmp/user.zip
       dest: /app
       remote_src: yes
+
+  - name: Install  depencies
+    community.general.npm:
+      path: /app
 
   - name: Copy the user service
     ansible.builtin.copy:
