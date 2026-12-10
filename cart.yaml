@@ -44,6 +44,7 @@
     ansible.builtin.file:
      src: cart.service
      dest: /etc/systemd/system/cart.service
+     remote_src: yes
 
   - name: Reload the systemd services
     ansible.builtin.systemd_service:
@@ -54,7 +55,7 @@
       name: cart
       state: restarted
       enabled: yes
-      
-          
+
+
 
 
