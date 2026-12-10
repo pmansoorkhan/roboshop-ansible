@@ -47,7 +47,7 @@
    
   - name: Reload the systemd services
     ansible.builtin.systemd_service:
-      deamon_reload: true
+      daemon_reload: true
 
   - name: Start and Enable cart service
     ansible.builtin.service:
