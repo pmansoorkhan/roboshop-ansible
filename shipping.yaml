@@ -3,7 +3,7 @@
   become: yes
 
   tasks: 
-  - name: Install MAVEN and MYSQL
+  - name: Install MAVEN and MYSQL # As we need to install 2 packages, we kept in loop
     ansible.builtin.dnf: 
       name: "{{ item }}"
       state: present
@@ -20,7 +20,7 @@
       system: true
       comment: roboshop system user
 
-  - name: delete app directory    
+  - name: Delete App directory    
     ansible.builtin.file:
       path: /app
       state: absent     
@@ -30,7 +30,7 @@
       name: /app  
       state: directory
 
-  - name: delete the shipping zip file 
+  - name: Delete the shipping zip file 
     ansible.builtin.file:
       path:  /tmp/shipping.zip
       state: absent   
@@ -56,12 +56,30 @@
     args:
       chdir: /app 
 
-  - name: copy the Shipping service
+  - name: Copy the Shipping service
     ansible.builtin.template:
       src: shipping.service
       dest: /etc/systemd/system/shipping.service
 
-  # - name: Install MYSQL Client server
-  #   ansible.builtin.dnf: 
-  #     name: mysql
-  #     state: present
+  - name: Reload the systemd services
+    ansible.builtin.systemd_service:
+      daemon_reload: true
+
+  - name: Import shipping data
+    ansible.mysql.mysql_db:
+      state: import
+      name: all
+      login_host: "{{MYSQL_HOST}}"
+      login_user: "root"
+      login_password : "RoboShop@1"
+      target: "{{ item }}"
+    loop:
+    - /app/db/schema.sql
+    - /app/db/app-user.sql 
+    - /app/db/master-data.sql
+
+  - name: Enable and Start Shipping Service
+    ansible.builtin.service:
+      name: shipping
+      state: restarted
+      enabled: yes
