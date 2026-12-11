@@ -5,8 +5,11 @@
   tasks: 
   - name: Install MAVEN
     ansible.builtin.dnf: 
-      name: maven
+      name: {{ item }}
       state: present
+    loop:
+      - maven
+      - mysql
 
   - name: Create System User
     ansible.builtin.user:
@@ -58,7 +61,7 @@
       src: shipping.service
       dest: /etc/systemd/system/shipping.service
 
-  - name: Install MYSQL Client server
-    ansible.builtin.dnf: 
-      name: mysql
-      state: present
+  # - name: Install MYSQL Client server
+  #   ansible.builtin.dnf: 
+  #     name: mysql
+  #     state: present
