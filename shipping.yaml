@@ -3,7 +3,7 @@
   become: yes
 
   tasks: 
-  - name: Install MAVEN
+  - name: Install MAVEN and MYSQL
     ansible.builtin.dnf: 
       name: "{{ item }}"
       state: present
