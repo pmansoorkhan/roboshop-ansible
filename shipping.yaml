@@ -1,0 +1,54 @@
+- name: Configure the Shipping component
+  hosts: shipping
+  become: yes
+
+  tasks: 
+  - name: Install MAVEN
+    ansible.builtin.dnf: 
+      name: maven
+      state: present
+
+  - name: Create System User
+    ansible.builtin.user:
+      name: roboshop
+      state: present
+      home: /app
+      shell: /sbin/nologin
+      system: true
+      comment: roboshop system user
+
+  - name: delete app directory    
+    ansible.builtin.file:
+      path: /app
+      state: absent     
+
+  - name: Create App directory
+    ansible.builtin.file:
+      name: /app  
+      state: directory
+
+  - name: delete the shipping zip file 
+    ansible.builtin.file:
+      path:  /tmp/shipping.zip
+      state: absent   
+
+  - name: Download the Shipping component
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
+      dest:  /tmp/shipping.zip
+
+  - name: UNZIP the shipping component
+    ansible.builtin.unarchive:
+      src: /tmp/shipping.zip
+      dest: /app
+      remote_src: yes
+
+  - name: Install Dependencies
+    ansible.builtin.command: mvn clean package
+    args:
+      chdir: /app 
+
+  - name: Renaming the shipping component
+    ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar  
+    args:
+      chdir: /app              
