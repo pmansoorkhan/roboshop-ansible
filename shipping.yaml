@@ -5,7 +5,7 @@
   tasks: 
   - name: Install MAVEN
     ansible.builtin.dnf: 
-      name: {{ item }}
+      name: "{{ item }}"
       state: present
     loop:
       - maven
