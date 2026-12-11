@@ -51,4 +51,14 @@
   - name: Renaming the shipping component
     ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar  
     args:
-      chdir: /app              
+      chdir: /app 
+
+  - name: copy the Shipping service
+    ansible.builtin.template:
+      src: shipping.service
+      dest: /etc/systemd/system/shipping.service
+
+  - name: Install MYSQL Client server
+    ansible.builtin.dnf: 
+      name: mysql
+      state: present
