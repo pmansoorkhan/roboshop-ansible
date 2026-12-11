@@ -97,3 +97,6 @@
 
 ## deleting the entire roboshop environment with single command ##
 #ansible-playbook -i localhost, -e action=destroy  -e 'instances=["mongodb","catalogue","frontend","mysql","redis","rabbitmq","cart","user","payment","shipping"]'  roboshop.yaml
+
+#ansible-playbook -i localhost, -e action=destroy  -e '{"instances":["redis"]}' roboshop.yaml
+#  ansible-playbook -i localhost, -e action=destroy  -e 'instances=[""]'  roboshop.yaml     
