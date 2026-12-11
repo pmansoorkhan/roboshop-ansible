@@ -66,7 +66,7 @@
       daemon_reload: true
 
   - name: Import shipping data
-    ansible.mysql.mysql_db:
+    community.mysql.mysql_db:
       state: import
       name: all
       login_host: "{{MYSQL_HOST}}"
