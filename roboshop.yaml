@@ -4,7 +4,7 @@
   vars:
     AMI_ID: "ami-0055977a6e828a4f4"
     SG_ID: "sg-046c1f5818bea5c05"
-    Domain_Name: "shannu.online"
+    Domain_Name: "mittu.online"
     action: "create"
     env: "dev"
     instances:
