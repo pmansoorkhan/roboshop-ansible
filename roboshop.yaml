@@ -90,6 +90,7 @@
 
 ##ansible-playbook -i localhost, roboshop.yaml
 ##pip3.9 install botocore boto3
+##ansible-playbook -i localhost, -e'instances=["mongodb","catalogue","user"]'  roboshop.yaml --> for vm creation
 ##ansible-playbook -i inventory.ini mongodb.yaml
 
 # creating entire roboshop environment with single command ##
