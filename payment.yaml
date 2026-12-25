@@ -1,0 +1,71 @@
+- name: Configure Payment Component
+  hosts: payment
+  become: yes
+
+  tasks: 
+  - name: Install Python
+    ansible.builtin.dnf:
+      name: '{{ item }}'
+      state: present
+    loop:
+    - python3 
+    - gcc 
+    - python3-devel
+
+
+  - name: Create system user
+    ansible.builtin.user:
+      name: roboshop
+      state: present
+      home: /app
+      shell: /sbin/nologin
+      system: true
+      comment: roboshop sysytem user 
+ 
+  - name: Delete App directory
+    ansible.builtin.file:
+      name: /app
+      state: absent
+
+  - name: Create App directory
+    ansible.builtin.file:
+      name: /app
+      state: directory
+
+  - name: Delete the Payment component
+    ansible.builtin.file:
+      path: /tmp/payment.zip
+      state: absent     
+
+  - name: Download the Payment component
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/payment-v3.zip
+      dest: /tmp/payment.zip
+
+  - name: Unzip the Payment component
+    ansible.builtin.unarchive:
+      src: /tmp/payment.zip
+      dest: /app
+      remote_src: yes
+
+  - name: Install python dependencies
+    ansible.builtin.pip:
+      requirements: requirements.txt
+      executable: pip3.9
+    args:
+      chdir: /app  
+
+  - name: Copy the Payment Service
+    ansible.builtin.template:
+      src: payment.service
+      dest: /etc/systemd/system/payment.service  
+
+  - name:  Reload the Systemd services
+    ansible.builtin.systemd_service:
+      daemon_reload: true    
+    
+  - name: Start and Enable Payment Service
+    ansible.built.service:
+      name: payment
+      state: restarted
+      enabled:  yes  
