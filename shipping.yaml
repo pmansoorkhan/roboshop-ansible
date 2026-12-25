@@ -68,8 +68,12 @@
 
   # - name: Install python dependencies
   #   ansible.builtin.pip:
-  #     name: PyMSQL
+  #     name: '{{ item }}'
   #     executable: pip3.9
+  #   loop:
+  #    - PyMSQL
+  #    - cryptography
+
          
   - name: Import shipping data
     community.mysql.mysql_db:
