@@ -1,0 +1,31 @@
+- name: Configuring Rabbitmq component
+  hosts: rabbitmq
+  become: yes
+
+  tasks:
+  - name: Copy the Rabbitmq repo file 
+    ansible.builitin.copy:
+      src: rabbitmq.repo
+      dest: /etc/yum.repos.d/rabbitmq.repo
+
+  - name: Install Rabbitmq server 
+    ansible.builtn.dnf:   
+      name: rabbitmq-server
+      state:  present
+
+  - name: Start and Enable Service
+    ansible.builtin.service:
+      name: rabbitmq-server
+      state: restarted
+      enabled: yes 
+
+  - name: Creating Rabbitmq user and assigining permissions
+    community.rabbitmq.rabbitmq_user:
+      user: roboshop
+      password: roboshop123
+      permissions:
+        - vhost: /
+          configure_priv: .*
+          read_priv: .*
+          write_priv: .*
+      state: present
