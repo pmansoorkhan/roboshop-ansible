@@ -46,6 +46,7 @@
       dest: /app
       remote_src: yes
 
+
   - name: Install Dependencies
     ansible.builtin.command: mvn clean package
     args:
@@ -65,6 +66,11 @@
     ansible.builtin.systemd_service:
       daemon_reload: true
 
+  # - name: Install python dependencies
+  #   ansible.builtin.pip:
+  #     name: PYMSQL
+  #     executable: pip3.9
+         
   - name: Import shipping data
     community.mysql.mysql_db:
       state: import
