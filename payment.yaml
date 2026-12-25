@@ -60,12 +60,12 @@
       src: payment.service
       dest: /etc/systemd/system/payment.service  
 
-  - name:  Reload the Systemd services
+  - name: Reload the Systemd services
     ansible.builtin.systemd_service:
       daemon_reload: true    
     
   - name: Start and Enable Payment Service
-    ansible.built.service:
+    ansible.builtin.service:
       name: payment
       state: restarted
       enabled:  yes  
