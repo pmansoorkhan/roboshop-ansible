@@ -68,7 +68,7 @@
 
   # - name: Install python dependencies
   #   ansible.builtin.pip:
-  #     name: PYMSQL
+  #     name: PyMSQL
   #     executable: pip3.9
          
   - name: Import shipping data
