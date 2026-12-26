@@ -101,3 +101,5 @@
 
 #ansible-playbook -i localhost, -e action=destroy  -e '{"instances":["redis"]}' roboshop.yaml
 #ansible-playbook -i localhost, -e action=destroy  -e 'instances=[""]'  roboshop.yaml 
+#ssh ec2-user@cart-dev.mittu.online 
+# 1.mongodb,2.catalogue, 3.redis, 4.user, 5.cart, 6.mysql, 7.shipping, 8.rabbitmq, 9.payment, 10.frontend
