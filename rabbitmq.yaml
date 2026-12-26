@@ -4,7 +4,7 @@
 
   tasks:
   - name: Copy the Rabbitmq repo file 
-    ansible.builitin.copy:
+    ansible.builtin.copy:
       src: rabbitmq.repo
       dest: /etc/yum.repos.d/rabbitmq.repo
 
