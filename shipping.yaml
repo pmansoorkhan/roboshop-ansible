@@ -71,10 +71,9 @@
       name: "{{ item }}"
       executable: pip3.9
     loop:
-     - PyMSQL
+     - PyMySQL
      - cryptography
-
-         
+     
   - name: Import shipping data
     community.mysql.mysql_db:
       state: import
