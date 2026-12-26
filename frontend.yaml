@@ -52,6 +52,6 @@
 
   - name: Start and Enable service
     ansible.builtin.service:
-      name: frontend
+      name: nginx
       state: restarted
       enabled: yes
