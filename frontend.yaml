@@ -36,7 +36,7 @@
 
   - name: Unzip the Frontend component
     ansible.builtin.unarchive:
-      src: /tmp/user.zip
+      src:  /tmp/frontend.zip
       dest: /usr/share/nginx/html
       remote_src: yes  
 
