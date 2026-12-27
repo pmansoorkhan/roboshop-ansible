@@ -1,6 +1,5 @@
 - name: Create VPC 
   hosts: local
-  connection: local
   become: yes
   gather_facts: true
   vars: 
