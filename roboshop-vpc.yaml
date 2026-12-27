@@ -9,6 +9,7 @@
     env: "dev"
     region: us-east-1
     vpc_name: "roboshop-{{ env }}"
+    action: create 
     vpc_cidr: 10.10.0.0/16
     public_subnet_a: 10.10.0.1/24
     public_subnet_b: 10.10.0.2/24
@@ -42,7 +43,8 @@
         # - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
         # - "PRIVATE SUBNET B : {{ private_b.subnet.id }}"    
 
-  # - name: Delete an existing VPC
-  #   amazon.aws.ec2_vpc_net:
-  #     vpc_id: "{{ vpc_result.vpc.id  }}"
-  #     state: absent      
+  - name: Delete an existing VPC
+    amazon.aws.ec2_vpc_net:
+      vpc_id: "{{ vpc_result.vpc.id  }}"
+      state: absent
+    when: action==destroy        
