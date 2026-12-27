@@ -50,7 +50,7 @@
         - "{{ vpc_result }}"
         - "VPC ID: {{ vpc_result.vpc.id  }} " 
         - "VPC CIDR: {{ vpc_cidr }}" 
-        - "VPC IG: {{ Internet gateway ID }} "
+        - "VPC IG: {{ igw }} "
         # - "PUBLIC SUBNET A : {{ public_a.subnet.id }}"
         # - "PUBLIC SUBNET B : {{ public_b.subnet.id }}"
         # - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
