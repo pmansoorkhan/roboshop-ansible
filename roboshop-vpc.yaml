@@ -41,7 +41,7 @@
         Name: "{{ vpc_name }}"
         Environment: "{{ env }}"
         project: "Roboshop"
-    register: "igw-{{ env }}"    
+    register: "igw"    
 
 
   - name: Display VPC infra 
