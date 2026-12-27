@@ -1,0 +1,46 @@
+- name: Create VPC 
+  hosts: local
+  connection: local
+  become: yes
+  gather_facts: true
+  vars: 
+    #Domain_Name: "mittu.online"
+    env: "dev"
+    region: us-east-1
+    vpc_name: "roboshop-{{ env }}"
+    vpc_cidr: 10.10.0.0/16
+    public_subnet_a: 10.10.0.1/24
+    public_subnet_b: 10.10.0.2/24
+    private_subnet_a: 10.10.0.3/24
+    private_subnet_b: 10.10.0.4/24
+    az-a: us-east-1a
+    az-b: us-east-1b 
+
+  tasks:
+  - name: Create VPC
+    amazon.aws.ec2_vpc_net: 
+      name: '{{ vpc_name }}'
+      cidr_block: '{{ vpc_cidr }}'
+      region: '{{ region }}'
+      state: present
+      tags: 
+        Name: "{{ vpc_name }}"
+        Environment: "{{ env }}"
+        project: "Roboshop"
+
+    register: vpc_result
+
+  - name: Display VPC infra 
+    ansible.builtin.debug:
+      msg:
+        - "VPC ID: {{ vpc_result.vpc.id  }} " 
+        - "VPC CIDR: {{ vpc_cidr }}" 
+        - "PUBLIC SUBNET A : {{ public_a.subnet.id }}"
+        - "PUBLIC SUBNET B : {{ public_b.subnet.id }}"
+        - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
+        - "PRIVATE SUBNET B : {{ private_b.subnet.id }}"    
+
+  # - name: Delete an existing VPC
+  #   amazon.aws.ec2_vpc_net:
+  #     vpc_id: "{{ vpc_result.vpc.id  }}"
+  #     state: absent      
