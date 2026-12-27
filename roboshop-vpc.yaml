@@ -61,7 +61,7 @@
   - name: Delete the internal gateway
     amazon.aws.ec2_vpc_igw:
       state: absent
-      internet_gateway_id: '{{ igw.gateway_id }}' 
+      internet_gateway_id: "{{ igw.gateway_id }}" 
       vpc_id:  "{{ vpc_result.vpc.id  }}"
     register: vpc_igw_delete
     when: action== "destroy"  
