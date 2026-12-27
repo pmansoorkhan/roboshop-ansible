@@ -1,7 +1,6 @@
 - name: Create VPC 
   hosts: localhost
   connection: local
-  become: false
   gather_facts: true
 
   vars: 
@@ -43,8 +42,11 @@
         # - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
         # - "PRIVATE SUBNET B : {{ private_b.subnet.id }}"    
 
-  - name: Delete an existing VPC
+  - name: Delete VPC
     amazon.aws.ec2_vpc_net:
       vpc_id: "{{ vpc_result.vpc.id  }}"
       state: absent
-    when: action==destroy        
+      cidr_block: '{{ vpc_cidr }}'
+      region: '{{ region }}'
+    loop: "vpc_result"
+    when: action== "destroy"        
