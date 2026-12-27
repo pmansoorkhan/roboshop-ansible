@@ -1,7 +1,8 @@
 - name: Create VPC 
   hosts: local
+  connection: local
   become: yes
-  gather_facts: true
+  gather_facts: false
   vars: 
     Domain_Name: "mittu.online"
     env: "dev"
