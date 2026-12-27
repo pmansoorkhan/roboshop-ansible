@@ -56,7 +56,7 @@
         Name: public-subnet-a
         Environment: "{{ env }}"
         project: "Roboshop"
-      register: public_a  
+    register: public_a  
 
 
 
