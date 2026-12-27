@@ -43,6 +43,23 @@
         project: "Roboshop"
     register: "igw"    
 
+#3.Create public subnet A
+  - name: Create PUBLIC SUBNET A
+    amazon.aws.ec2_vpc_subnet:
+      vpc_id: "{{ vpc_result.vpc.id  }}"
+      cidr: "{{ public_subnet_a }}"
+      az: "{{ az_a }}"
+      region: "{{ region }}"
+      map_public: true
+      state: present
+      tags:
+        Name: public-subnet-a
+        Environment: "{{ env }}"
+        project: "Roboshop"
+      register: public_a  
+
+
+
 
   - name: Display VPC infra 
     ansible.builtin.debug:
@@ -51,6 +68,7 @@
         - "VPC ID: {{ vpc_result.vpc.id  }} " 
         - "VPC CIDR: {{ vpc_cidr }}" 
         - "VPC IG: {{ igw.gateway_id }} "
+        - "PUBLIC SUBNET A : {{ public_a.subnet.id }}"
         # - "PUBLIC SUBNET A : {{ public_a.subnet.id }}"
         # - "PUBLIC SUBNET B : {{ public_b.subnet.id }}"
         # - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
