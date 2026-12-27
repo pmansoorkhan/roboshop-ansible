@@ -34,12 +34,13 @@
   - name: Display VPC infra 
     ansible.builtin.debug:
       msg:
+        - "{{ vpc_result }}"
         - "VPC ID: {{ vpc_result.vpc.id  }} " 
         - "VPC CIDR: {{ vpc_cidr }}" 
-        - "PUBLIC SUBNET A : {{ public_a.subnet.id }}"
-        - "PUBLIC SUBNET B : {{ public_b.subnet.id }}"
-        - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
-        - "PRIVATE SUBNET B : {{ private_b.subnet.id }}"    
+        # - "PUBLIC SUBNET A : {{ public_a.subnet.id }}"
+        # - "PUBLIC SUBNET B : {{ public_b.subnet.id }}"
+        # - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
+        # - "PRIVATE SUBNET B : {{ private_b.subnet.id }}"    
 
   # - name: Delete an existing VPC
   #   amazon.aws.ec2_vpc_net:
