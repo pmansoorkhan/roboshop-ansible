@@ -56,15 +56,8 @@
         # - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
         # - "PRIVATE SUBNET B : {{ private_b.subnet.id }}"    
 
-  - name: Delete VPC
-    amazon.aws.ec2_vpc_net:
-      vpc_id: "{{ vpc_result.vpc.id  }}"
-      state: absent
-      cidr_block: '{{ vpc_cidr }}'
-      region: '{{ region }}'
-  
-    when: action== "destroy"    
 
+  
   - name: Delete the internal gateway
     amazon.aws.ec2_vpc_igw:
       state: absent
@@ -72,3 +65,11 @@
       vpc_id:  "{{ vpc_result.vpc.id  }}"
     register: vpc_igw_delete
     when: action== "destroy"  
+
+  - name: Delete VPC
+    amazon.aws.ec2_vpc_net:
+      vpc_id: "{{ vpc_result.vpc.id  }}"
+      state: absent
+      cidr_block: '{{ vpc_cidr }}'
+      region: '{{ region }}'
+    when: action== "destroy"    
