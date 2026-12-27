@@ -18,6 +18,7 @@
     az_b: us-east-1b 
 
   tasks:
+  #1.creating vpc
   - name: Create VPC
     amazon.aws.ec2_vpc_net: 
       name: '{{ vpc_name }}'
@@ -31,12 +32,25 @@
 
     register: vpc_result
 
+#2.creating Internal Gateway
+  - name: Create Internal Gateway
+    amazon.aws.ec2_vpc_igw:
+      vpc_id: '{{ vpc_result.vpc.id}}'
+      state: present
+      tags: 
+        Name: "{{ vpc_name }}"
+        Environment: "{{ env }}"
+        project: "Roboshop"
+    register: "igw-{{ env }}"    
+
+
   - name: Display VPC infra 
     ansible.builtin.debug:
       msg:
         - "{{ vpc_result }}"
         - "VPC ID: {{ vpc_result.vpc.id  }} " 
         - "VPC CIDR: {{ vpc_cidr }}" 
+        - "VPC IG: "
         # - "PUBLIC SUBNET A : {{ public_a.subnet.id }}"
         # - "PUBLIC SUBNET B : {{ public_b.subnet.id }}"
         # - "PRIVATE SUBNET A : {{ private_a.subnet.id }}"  
@@ -48,5 +62,5 @@
       state: absent
       cidr_block: '{{ vpc_cidr }}'
       region: '{{ region }}'
-    # loop: "vpc_result"
+  
     when: action== "destroy"        
