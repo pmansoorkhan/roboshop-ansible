@@ -48,5 +48,5 @@
       state: absent
       cidr_block: '{{ vpc_cidr }}'
       region: '{{ region }}'
-    loop: "vpc_result"
+    # loop: "vpc_result"
     when: action== "destroy"        
