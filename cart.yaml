@@ -32,7 +32,7 @@
 
   - name: Delete the cart component
     ansible.builtin.file:
-      path: /tmp/user.zip
+      path: /tmp/cart.zip
       state: absent   
  
   - name: Download the cart  component
