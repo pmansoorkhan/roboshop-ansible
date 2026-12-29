@@ -69,7 +69,7 @@
     amazon.aws.route53:
       state: absent
       zone: "{{ Domain_Name }}"
-      record: "robosho-{{ env }}.{{ Domain_Name}}"
+      record: "roboshop-{{ env }}.{{ Domain_Name}}"
       type: A
       wait: false
     when: action == "destroy"  
