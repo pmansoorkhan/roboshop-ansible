@@ -76,6 +76,17 @@
     loop: "{{ instances }}"
     when: action == "destroy"
 
+  - name: Delete frontend r53 record
+    amazon.aws.route53:
+      state: absent
+      zone: "{{ Domain_Name }}"
+      record: "robosho-{{ env }}.{{ Domain_Name}}"
+      type: A
+      ttl: 1
+      wait: false
+    loop: "{{ instances }}"
+    when: action == "destroy"  
+
 
   - name: delete the ec2 instances
     amazon.aws.ec2_instance:
