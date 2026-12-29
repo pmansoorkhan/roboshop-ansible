@@ -84,7 +84,9 @@
       type: A
       ttl: 1
       wait: false
-    when: action == "destroy"  
+    when:
+    - item.item == "frontend" 
+    - action == "destroy"  
 
 
   - name: delete the ec2 instances
