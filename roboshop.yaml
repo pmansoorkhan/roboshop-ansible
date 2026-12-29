@@ -74,7 +74,6 @@
       ttl: 1
       wait: false
     when:
-    - item.item == "frontend" 
     - action == "destroy"  
 
 
