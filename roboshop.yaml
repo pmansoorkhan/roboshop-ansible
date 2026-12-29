@@ -65,7 +65,7 @@
 
 ## EC@2 deletion ##
 
-  - name: delete the r53 records
+  - name: delete the r53 records of all servers
     amazon.aws.route53:
       state: absent
       zone: "{{ Domain_Name }}"
